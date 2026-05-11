@@ -1,0 +1,40 @@
+#!/bin/sh
+##############################################################################
+## Maven Wrapper Start-up Script for POSIX (sh)
+##############################################################################
+
+# Resolve links - $0 may be a softlink
+PRG="$0"
+while [ -h "$PRG" ]; do
+    ls=`ls -ld "$PRG"`
+    link=`expr "$ls" : '.*-> \(.*\)$'`
+    if expr "$link" : '/.*' > /dev/null; then
+        PRG="$link"
+    else
+        PRG=`dirname "$PRG"`"/$link"
+    fi
+done
+
+# Get the absolute path of the script
+PRG_DIR=`cd \`dirname "$PRG"` && pwd`
+
+# Set the Java command
+if [ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/java" ]; then
+    JAVA="$JAVA_HOME/bin/java"
+else
+    JAVA="java"
+fi
+
+# Add Java options
+JAVA_OPTIONS=""
+
+# Find Maven Wrapper JAR
+WRAPPER_JAR="$PRG_DIR/.mvn/wrapper/maven-wrapper.jar"
+
+if [ ! -f "$WRAPPER_JAR" ]; then
+    echo "ERROR: Maven Wrapper JAR not found at $WRAPPER_JAR"
+    echo "Please run 'mvn -N io.takari:maven:wrapper' to generate wrapper files"
+    exit 1
+fi
+
+exec "$JAVA" $JAVA_OPTIONS -jar "$WRAPPER_JAR" "$@"

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Campus Connect Portal</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>Campus Connect</h1>
+        <div class="nav-links">
+            <span th:text="'Hello, ' + ${user.name}">Hello, User</span>
+            <a th:href="@{/event/create}" class="btn-outline">Create Event</a>
+            <a th:href="@{/auth/logout}">Logout</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div th:if="${param.success}" class="alert alert-success">
+            <span>Event successfully created!</span>
+        </div>
+        
+        <div class="dashboard-header">
+            <h2>Upcoming Campus Events</h2>
+        </div>
+
+        <div class="events-grid">
+            <div th:if="${#lists.isEmpty(events)}" class="empty-state">
+                <h3>No Upcoming Events</h3>
+                <p>Be the first to create an event on campus!</p>
+                <br>
+                <a th:href="@{/event/create}" class="btn-outline" style="color:var(--text-main); text-decoration:none;">Create Event Now</a>
+            </div>
+
+            <!-- Thymeleaf iteration for events grid -->
+            <div th:each="event : ${events}" class="event-card">
+                <h3 th:text="${event.title}">Event Title</h3>
+                <div class="event-date">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span th:text="${#temporals.format(event.eventDate, 'MMM dd, yyyy')}">Date</span>
+                </div>
+                <p th:text="${event.description}">Event description goes here. It provides details about the event.</p>
+                <div class="creator">
+                    Organized by: <strong th:text="${event.creator.name}">Creator Name</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

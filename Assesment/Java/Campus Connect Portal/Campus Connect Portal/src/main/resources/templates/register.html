@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Campus Connect Portal</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>Campus Connect</h1>
+        <div class="nav-links">
+            <a th:href="@{/auth/login}">Login</a>
+        </div>
+    </header>
+
+    <div class="container auth-wrapper">
+        <div class="glass-card">
+            <h2>Create Account</h2>
+            
+            <div th:if="${error}" class="alert alert-error">
+                <span th:text="${error}"></span>
+            </div>
+
+            <form th:action="@{/auth/register}" th:object="${user}" method="post">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" th:field="*{name}" placeholder="Enter your full name">
+                    <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error-text"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" th:field="*{email}" placeholder="student@campus.edu">
+                    <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error-text"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" th:field="*{password}" placeholder="Create a strong password">
+                    <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error-text"></span>
+                </div>
+
+                <button type="submit" class="btn-primary">Register Now</button>
+                
+                <div class="auth-links">
+                    Already have an account? <a th:href="@{/auth/login}">Log in here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
